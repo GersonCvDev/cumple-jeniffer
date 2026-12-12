@@ -32,33 +32,40 @@ body{
     radial-gradient(ellipse 60% 40% at 0% 70%,rgba(168,116,230,.15),transparent 70%),
     linear-gradient(180deg,var(--bg1),var(--bg2) 50%,var(--bg1));
 }
+/* Estrellas */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;width:var(--sz);height:var(--sz);border-radius:50%;background:#fff;
+  box-shadow:0 0 6px 1px rgba(201,163,255,.8);opacity:.2;animation:twinkle var(--t) ease-in-out infinite var(--dl)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+
 #petals,#confetti{position:fixed;inset:0;pointer-events:none}
 #petals{z-index:1}
 #confetti{z-index:110}
 .script{font-family:'Great Vibes',cursive;font-weight:400}
-.eyebrow{
-  font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.35em;
-  text-transform:uppercase;color:var(--lila)
-}
+.eyebrow{font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--lila)}
 #progress{
   position:fixed;top:0;left:0;height:3px;width:0;z-index:95;transition:width .9s ease;
   background:linear-gradient(90deg,var(--lila2),var(--rosa));box-shadow:0 0 12px var(--lila);
 }
 
+/* Brillo que recorre los títulos */
+.shine{
+  background:linear-gradient(110deg,var(--lila) 0%,var(--lila) 30%,#fff 45%,var(--rosa) 55%,var(--lila) 70%,var(--lila) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;filter:drop-shadow(0 0 18px rgba(201,163,255,.35));
+}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+
 /* ---------- Tulipanes ---------- */
 .garden{position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none}
 #garden{position:fixed;height:24vh;z-index:1}
-.tulip{
-  position:absolute;bottom:-8px;transform-origin:bottom center;
-  animation:sway var(--s) ease-in-out infinite alternate;
-  filter:drop-shadow(0 0 10px rgba(201,163,255,.35));
-}
+.tulip{position:absolute;bottom:-8px;transform-origin:bottom center;animation:sway var(--s) ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(201,163,255,.35))}
 .tulip svg{width:100%;height:100%;transform:scaleY(0);transform-origin:bottom center;display:block}
 .garden.grow .tulip svg{animation:grow 1.8s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
 @keyframes grow{to{transform:scaleY(1)}}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 
-/* ---------- Intro (sobre) ---------- */
+/* ---------- Intro ---------- */
 #intro{
   position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
   text-align:center;padding:24px;overflow:hidden;
@@ -67,8 +74,7 @@ body{
 }
 #intro.hide{opacity:0;visibility:hidden}
 .intro-inner{position:relative;z-index:2;margin-bottom:120px}
-.intro-inner h1{font-size:clamp(4rem,16vw,7.5rem);color:var(--lila);line-height:1.1;
-  text-shadow:0 0 40px rgba(201,163,255,.5);animation:fadeUp 1.4s ease both .3s}
+.intro-inner h1{font-size:clamp(4rem,16vw,7.5rem);line-height:1.1;animation:fadeUp 1.4s ease both .3s}
 .intro-inner .eyebrow{animation:fadeUp 1.4s ease both}
 .intro-hint{font-style:italic;opacity:.75;font-size:1.15rem;animation:fadeUp 1.4s ease both 1s}
 .envelope{
@@ -82,15 +88,10 @@ body{
              linear-gradient(to top left,transparent 49%,rgba(80,30,120,.18) 50%,transparent 51%);
 }
 .env-flap{
-  position:absolute;top:0;left:0;right:0;height:64%;z-index:2;
-  background:linear-gradient(180deg,#c9a3ff,#9a62dc);
-  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;
-  border-radius:12px 12px 0 0;
+  position:absolute;top:0;left:0;right:0;height:64%;z-index:2;background:linear-gradient(180deg,#c9a3ff,#9a62dc);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;border-radius:12px 12px 0 0;
 }
-.env-heart{
-  position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;font-size:34px;
-  animation:pulse 1.4s ease-in-out infinite;
-}
+.env-heart{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;font-size:34px;animation:pulse 1.4s ease-in-out infinite}
 .envelope.opened{animation:none}
 .envelope.opened .env-flap{transform:rotateX(180deg)}
 .envelope.opened .env-heart{animation:popOut 1s ease forwards}
@@ -99,11 +100,10 @@ body{
 @keyframes popOut{to{transform:translate(-50%,-260%) scale(3);opacity:0}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
 
-/* ---------- Libro: páginas ---------- */
+/* ---------- Libro ---------- */
 .book{position:fixed;inset:0;z-index:2;perspective:1800px}
 .page{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding:calc(66px + env(safe-area-inset-top)) 22px calc(108px + env(safe-area-inset-bottom));
   visibility:hidden;opacity:0;backface-visibility:hidden;
 }
@@ -118,21 +118,28 @@ body{
 @keyframes inNext{from{opacity:0;transform:translateX(6%) scale(.97)}to{opacity:1;transform:none}}
 @keyframes inPrev{from{opacity:0;transform:translateX(-6%) scale(.97)}to{opacity:1;transform:none}}
 
-/* Aparición del contenido al entrar a la página */
+/* Entrada de elementos */
 .page .a{opacity:0}
 .page.active .a{animation:aIn 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * .14s + .45s)}
+.page.active .a.shine{animation:aIn 1s cubic-bezier(.2,.8,.2,1) both,shine 6s linear infinite;animation-delay:calc(var(--i,0) * .14s + .45s),0s}
 .page.out-next .a,.page.out-prev .a{opacity:1}
 @keyframes aIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* Palabra por palabra */
+.w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(3px)}
+.page.active .w{animation:wIn .7s ease forwards var(--wd)}
+.page.out-next .w,.page.out-prev .w{opacity:1;transform:none;filter:none}
+@keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
 
 /* ---------- Portada ---------- */
 .cover{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;max-width:900px}
 .cover-photo{position:relative;width:min(46vw,210px);aspect-ratio:1;border-radius:50%;padding:6px;margin-bottom:24px}
 .cover-photo::before{
   content:'';position:absolute;inset:-4px;border-radius:50%;
-  background:conic-gradient(var(--lila),var(--rosa),var(--oro),var(--lila2),var(--lila));
-  animation:spin 6s linear infinite;filter:blur(1px);
+  background:conic-gradient(var(--lila),var(--rosa),var(--oro),var(--lila2),var(--lila));animation:spin 6s linear infinite;filter:blur(1px);
 }
 .cover-photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--bg1);display:block;cursor:zoom-in}
+.sparkle{position:absolute;color:var(--oro);font-size:1.3rem;animation:twinkle 2.4s ease-in-out infinite;z-index:2;text-shadow:0 0 10px var(--oro)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cover-title{font-size:clamp(2.8rem,9vw,5.6rem);line-height:1.15;margin-top:12px;text-shadow:0 0 35px rgba(201,163,255,.45)}
 .cover-title .l2{color:var(--lila)}
@@ -144,14 +151,39 @@ body{
 .emojis{font-size:2rem;margin-top:14px}
 .hint{font-family:'Montserrat',sans-serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-top:28px}
 
-/* ---------- Hoja con foto + texto ---------- */
+/* ---------- Página de la edad ---------- */
+.age-wrap{margin:auto;text-align:center;position:relative;z-index:2;perspective:600px}
+.age-num{
+  display:inline-block;font-weight:600;font-size:clamp(8rem,34vw,15rem);line-height:1;margin:4px 0 8px;
+  background:linear-gradient(110deg,var(--lila) 0%,#fff 22%,var(--rosa) 40%,var(--oro) 60%,var(--lila) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;filter:drop-shadow(0 0 30px rgba(201,163,255,.45));transition:transform .35s ease;
+}
+.age-num.flip{transform:rotateX(90deg) scale(.9)}
+.age-num.wink{animation:shine 5s linear infinite,popNum .8s ease}
+@keyframes popNum{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-5deg)}100%{transform:scale(1)}}
+.age-text{font-size:clamp(1.4rem,3.5vw,2rem);font-style:italic;font-weight:500}
+.age-text b,#ageJoke b{color:var(--lila);font-weight:600;font-style:normal}
+#ageJoke{opacity:0;transform:translateY(14px) scale(.96);transition:all .9s cubic-bezier(.2,.8,.2,1);font-size:clamp(1.4rem,3.5vw,2rem);font-style:italic;font-weight:500;margin-top:4px}
+#ageJoke.show{opacity:1;transform:none}
+#ageJoke span{display:block;font-family:'Great Vibes',cursive;font-size:clamp(2.3rem,6vw,3.3rem);color:var(--rosa);margin-top:12px;font-style:normal}
+.balloons{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.balloon{
+  position:absolute;bottom:-180px;width:var(--w);height:calc(var(--w) * 1.22);
+  border-radius:50% 50% 48% 48%/55% 55% 45% 45%;opacity:.88;
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.6),transparent 32%),var(--c);
+  box-shadow:inset -6px -10px 18px rgba(0,0,0,.15);animation:bRise var(--t) linear infinite var(--dl);
+}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:80px;background:rgba(255,255,255,.35)}
+@keyframes bRise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(22px,-62vh) rotate(4deg)}100%{transform:translate(-12px,-130vh) rotate(-3deg)}}
+
+/* ---------- Hoja foto + texto ---------- */
 .sheet{
   position:relative;width:100%;max-width:1000px;margin:auto;
   display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,64px);align-items:center;
   padding:clamp(26px,4vw,52px);border-radius:28px;
   background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
-  border:1px solid rgba(201,163,255,.22);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(201,163,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
 }
 .sheet::before{content:'';position:absolute;inset:10px;border:1px solid rgba(201,163,255,.12);border-radius:20px;pointer-events:none}
@@ -160,15 +192,24 @@ body{
 .sheet.solo{grid-template-columns:1fr;max-width:720px;text-align:center}
 .photo-wrap{display:flex;justify-content:center}
 .photo{
-  height:min(56vh,420px);aspect-ratio:4/5;background:#fffaf5;padding:8px;border-radius:14px;
-  transform:rotate(-2deg);cursor:zoom-in;
+  --rot:-2deg;height:min(56vh,420px);aspect-ratio:4/5;background:#fffaf5;padding:8px;border-radius:14px;cursor:zoom-in;
+  transform:rotate(var(--rot));animation:floaty 7s ease-in-out infinite;
   box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(168,116,230,.25);
 }
-.sheet.rev .photo{transform:rotate(2deg)}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.sheet.rev .photo{--rot:2deg}
+@keyframes floaty{0%,100%{transform:rotate(var(--rot)) translateY(0)}50%{transform:rotate(var(--rot)) translateY(-9px)}}
+.pi{position:relative;width:100%;height:100%;overflow:hidden;border-radius:8px}
+.pi img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 16s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.1)}}
+.pi::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+  transform:translateX(-130%);animation:glint 7s ease-in-out infinite 2s;
+}
+@keyframes glint{0%{transform:translateX(-130%)}18%,100%{transform:translateX(130%)}}
 
 .text .label{font-family:'Montserrat',sans-serif;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--lila);opacity:.9}
-.text h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);color:var(--lila);line-height:1.1;margin:8px 0 4px;text-shadow:0 0 30px rgba(201,163,255,.35)}
+.text h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.15;margin:8px 0 4px;padding:0 4px}
 .divider{display:flex;align-items:center;gap:10px;font-size:.95rem;margin:6px 0 18px}
 .divider::before,.divider::after{content:'';height:1px;width:48px;background:linear-gradient(90deg,transparent,var(--lila))}
 .divider::after{background:linear-gradient(90deg,var(--lila),transparent)}
@@ -176,41 +217,41 @@ body{
 .text p{font-size:clamp(1.15rem,1.9vw,1.38rem);line-height:1.62;font-weight:500;color:rgba(251,243,255,.94)}
 .text p+p{margin-top:14px}
 .text em{color:var(--rosa);font-style:italic}
-.big-heart{font-size:2.4rem;display:inline-block;animation:beat 1.3s ease-in-out infinite}
+.big-heart{font-size:2.4rem;display:inline-block}
+.page.active .big-heart{animation:aIn 1s both .45s,beat 1.3s ease-in-out infinite 1.5s}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
 
 /* Collage */
 .collage{position:relative;height:min(56vh,420px);aspect-ratio:1}
 .collage .photo{position:absolute;aspect-ratio:auto}
-.collage .c1{left:0;top:0;width:64%;height:70%;transform:rotate(-4deg)}
-.collage .c2{right:0;top:16%;width:46%;height:50%;transform:rotate(5deg);z-index:2}
-.collage .c3{left:20%;bottom:0;width:42%;height:42%;transform:rotate(-2deg);z-index:3}
+.collage .c1{left:0;top:0;width:64%;height:70%;--rot:-4deg}
+.collage .c2{right:0;top:16%;width:46%;height:50%;--rot:5deg;z-index:2;animation-delay:-2s}
+.collage .c3{left:20%;bottom:0;width:42%;height:42%;--rot:-2deg;z-index:3;animation-delay:-4s}
 
-/* ---------- Frase destacada ---------- */
+/* ---------- Frase ---------- */
 .quote{margin:auto;text-align:center;max-width:900px}
-.quote .orn{display:flex;align-items:center;gap:16px;justify-content:center}
+.quote .orn{display:flex;align-items:center;gap:16px;justify-content:center;font-size:1.4rem}
 .quote .orn::before,.quote .orn::after{content:'';height:1px;width:min(120px,20vw);background:linear-gradient(90deg,transparent,var(--lila),transparent)}
-.quote h3{font-size:clamp(3rem,10vw,6rem);color:var(--lila);line-height:1.15;margin:18px 0;text-shadow:0 0 40px rgba(201,163,255,.5)}
+.quote h3{font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.2;margin:18px 0;padding:0 6px}
 
-/* ---------- Álbum polaroid ---------- */
+/* ---------- Álbum ---------- */
 .album{margin:auto;text-align:center;width:100%;max-width:780px}
-.album h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);color:var(--lila);line-height:1.1;text-shadow:0 0 30px rgba(201,163,255,.4)}
+.album h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.15;padding:0 6px}
 .album .sub{font-style:italic;font-size:1.2rem;opacity:.85;margin-top:4px}
 .polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,28px);margin-top:28px}
 .polaroid{
-  width:clamp(96px,26vw,180px);background:#fffaf5;padding:7px 7px 0;border-radius:4px;cursor:zoom-in;
-  box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--r));transition:box-shadow .4s;
+  width:clamp(96px,26vw,180px);background:#fffaf5;padding:7px 7px 24px;border-radius:4px;cursor:zoom-in;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--r));
 }
-.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.polaroid figcaption{font-family:'Great Vibes',cursive;color:#5a2d86;font-size:clamp(1rem,2.4vw,1.35rem);padding:6px 2px 8px;line-height:1.15}
+.polaroid .pi{height:auto;aspect-ratio:1;border-radius:2px}
 .page .ap{opacity:0}
-.page.active .ap{animation:pIn .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * .1s + .5s)}
+.page.active .ap{animation:pIn 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * .12s + .5s)}
 .page.out-next .ap,.page.out-prev .ap{opacity:1}
-@keyframes pIn{from{opacity:0;transform:rotate(var(--r)) translateY(30px) scale(.9)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes pIn{from{opacity:0;transform:rotate(calc(var(--r) * 4)) translateY(40px) scale(.7)}to{opacity:1;transform:rotate(var(--r))}}
 
 /* ---------- Torta ---------- */
 .cake-wrap{margin:auto;text-align:center;max-width:700px}
-.cake-wrap h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);color:var(--lila);line-height:1.1}
+.cake-wrap h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.15}
 .cake-wrap .sub{font-style:italic;font-size:1.2rem;opacity:.85}
 .cake{position:relative;width:240px;height:220px;margin:34px auto 26px}
 .plate{position:absolute;bottom:0;left:-20px;right:-20px;height:16px;border-radius:50%;background:linear-gradient(#f5eefc,#cbb6e4)}
@@ -229,7 +270,12 @@ body{
   background:radial-gradient(circle at 50% 70%,#fff8d0,#ffcf5c 45%,#ff8a3d 80%);
   box-shadow:0 0 18px 6px rgba(255,190,90,.6);animation:flicker .25s ease-in-out infinite alternate;transition:all .5s;
 }
+.smoke{position:absolute;left:50%;top:-22px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
 .cake.out .flame{opacity:0;transform:scale(.2) translateY(10px);animation:none}
+.cake.out .smoke{animation:smoke 1.8s ease-out forwards .25s}
+.cake.out .candle:nth-child(2) .smoke{animation-delay:.4s}
+.cake.out .candle:nth-child(3) .smoke{animation-delay:.55s}
+@keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(12px,-70px) scale(4.5)}}
 @keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08,.94) rotate(2deg)}}
 .btn{
   font-family:'Montserrat',sans-serif;font-size:.9rem;letter-spacing:.08em;color:#fff;cursor:pointer;
@@ -238,17 +284,21 @@ body{
 }
 .btn:hover{transform:translateY(-3px)}
 .btn:disabled{opacity:.75;cursor:default;transform:none}
-.wish{margin:24px auto 0;font-size:clamp(1.25rem,3vw,1.55rem);font-style:italic;opacity:0;transform:translateY(16px);transition:all 1s}
+.wish{margin:24px auto 0;font-size:clamp(1.25rem,3vw,1.55rem);font-style:italic;font-weight:500;opacity:0;transform:translateY(16px);transition:all 1s}
 .wish.show{opacity:1;transform:none}
 
 /* ---------- Final ---------- */
 .final-wrap{margin:auto;text-align:center;max-width:780px;position:relative;z-index:2}
 .final-text{font-size:clamp(1.18rem,2.2vw,1.45rem);font-style:italic;font-weight:500;line-height:1.62}
-.final-big{font-size:clamp(3rem,10vw,6.2rem);color:var(--lila);line-height:1.1;margin-top:26px;text-shadow:0 0 45px rgba(201,163,255,.55)}
+.final-big{font-size:clamp(3rem,10vw,6.2rem);line-height:1.15;margin-top:26px;padding:0 6px}
 .signature{font-size:clamp(2rem,6vw,3.2rem);color:var(--rosa);margin-top:12px}
 .float-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .float-hearts span{position:absolute;bottom:-40px;font-size:var(--fs);opacity:0;animation:rise var(--t) linear infinite var(--dl)}
 @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* Corazones al tocar */
+.tap-heart{position:fixed;left:0;top:0;pointer-events:none;z-index:105;font-size:var(--s);animation:tapH 1.3s ease-out forwards}
+@keyframes tapH{0%{transform:translate(var(--x0),var(--y0)) scale(.3);opacity:1}100%{transform:translate(var(--x1),var(--y1)) scale(1.1) rotate(var(--rr));opacity:0}}
 
 /* ---------- Navegación ---------- */
 #nav{
@@ -274,12 +324,11 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .counter{font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:.1em;color:rgba(251,243,255,.75);min-width:50px;text-align:center}
 .counter b{color:var(--lila);font-weight:500}
 
-/* ---------- Botón de música ---------- */
+/* ---------- Música ---------- */
 #musicBtn{
   position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:90;width:46px;height:46px;border-radius:50%;
   border:1px solid rgba(201,163,255,.5);background:rgba(46,23,69,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  cursor:pointer;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:14px;
-  box-shadow:0 8px 25px rgba(0,0,0,.4);
+  cursor:pointer;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:14px;box-shadow:0 8px 25px rgba(0,0,0,.4);
 }
 #musicBtn i{width:3px;height:5px;background:var(--lila);border-radius:2px}
 #musicBtn.playing i{animation:eq .9s ease-in-out infinite alternate}
@@ -317,7 +366,6 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 </head>
 <body>
 
-<!-- Forma del tulipán -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="stemG" x1="0" x2="1">
@@ -336,16 +384,17 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 </svg>
 
 <div class="bg"></div>
+<div class="stars" id="stars"></div>
 <canvas id="petals"></canvas>
 <div class="garden" id="garden" data-count="18" data-min="70" data-max="150"></div>
 <canvas id="confetti"></canvas>
 <div id="progress"></div>
 
-<!-- Intro con el sobre -->
+<!-- Intro -->
 <div id="intro">
   <div class="intro-inner">
     <p class="eyebrow">Para la mujer más especial</p>
-    <h1 class="script">Jeniffer</h1>
+    <h1 class="script shine">Jeniffer</h1>
     <button id="openBtn" class="envelope" aria-label="Abrir sorpresa">
       <span class="env-flap"></span>
       <span class="env-heart">💜</span>
@@ -355,13 +404,18 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
   <div class="garden grow" data-count="16" data-min="110" data-max="230"></div>
 </div>
 
-<!-- ================= LIBRO ================= -->
 <main class="book" id="book">
 
   <!-- 1 · Portada -->
   <section class="page">
     <div class="cover">
-      <div class="cover-photo a" style="--i:0"><img src="img/2.jpeg" alt="Jeniffer" class="zoomable"></div>
+      <div class="cover-photo a" style="--i:0">
+        <img src="img/2.jpeg" alt="Jeniffer" class="zoomable">
+        <span class="sparkle" style="top:-6px;left:8%">✦</span>
+        <span class="sparkle" style="top:12%;right:-14px;animation-delay:.6s">✦</span>
+        <span class="sparkle" style="bottom:4%;left:-12px;animation-delay:1.2s">✦</span>
+        <span class="sparkle" style="bottom:-8px;right:14%;animation-delay:1.8s">✦</span>
+      </div>
       <p class="eyebrow a" style="--i:1">Hoy es tu día</p>
       <h2 class="script cover-title">
         <span class="split">Feliz cumpleaños,</span><br>
@@ -372,170 +426,181 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
     </div>
   </section>
 
-  <!-- 2 · Capítulo I -->
+  <!-- 2 · Edad -->
+  <section class="page" data-age>
+    <div class="balloons" id="balloons"></div>
+    <div class="age-wrap">
+      <p class="eyebrow a" style="--i:0">Hoy cumples</p>
+      <div class="age-num" id="ageNum">0</div>
+      <p class="age-text a" style="--i:2">Dicen que cumples <b>26</b>…</p>
+      <p id="ageJoke">pero yo sé que tienes <b>25</b> 😉<span>Para mí siempre serás mi peke</span></p>
+    </div>
+  </section>
+
+  <!-- 3 · Capítulo I -->
   <section class="page">
     <article class="sheet">
-      <div class="photo-wrap a" style="--i:0"><div class="photo"><img src="img/1.jpeg" alt="Jeniffer" class="zoomable" style="object-position:center 30%"></div></div>
+      <div class="photo-wrap a" style="--i:0"><div class="photo zoomwrap"><div class="pi"><img src="img/1.jpeg" alt="Jeniffer" class="zoomable" style="object-position:center 30%"></div></div></div>
       <div class="text">
         <p class="label a" style="--i:1">Capítulo I</p>
-        <h3 class="a" style="--i:2">Mi deseo para ti</h3>
+        <h3 class="a shine" style="--i:2">Mi deseo para ti</h3>
         <div class="divider a" style="--i:3">🌷</div>
-        <p class="a" style="--i:4">Mi niña, hoy quiero desearte de todo corazón un cumpleaños muy bonito. Que Dios y la vida te regalen muchísimos años más, mucha salud, felicidad y que puedas cumplir cada uno de esos sueños que tienes. Quiero verte feliz, verte crecer y verte conseguir todo lo que tanto te esfuerzas por lograr.</p>
+        <p class="words">Mi niña, hoy quiero desearte de todo corazón un cumpleaños muy bonito. Que Dios y la vida te regalen muchísimos años más, mucha salud, felicidad y que puedas cumplir cada uno de esos sueños que tienes. Quiero verte feliz, verte crecer y verte conseguir todo lo que tanto te esfuerzas por lograr.</p>
       </div>
     </article>
   </section>
 
-  <!-- 3 · Capítulo II -->
+  <!-- 4 · Capítulo II -->
   <section class="page">
     <article class="sheet rev">
-      <div class="photo-wrap a" style="--i:0"><div class="photo"><img src="img/19.jpeg" alt="Jeniffer" class="zoomable" style="object-position:center 40%"></div></div>
+      <div class="photo-wrap a" style="--i:0"><div class="photo"><div class="pi"><img src="img/19.jpeg" alt="Jeniffer" class="zoomable" style="object-position:center 40%"></div></div></div>
       <div class="text">
         <p class="label a" style="--i:1">Capítulo II</p>
-        <h3 class="a" style="--i:2">Mi orgullo</h3>
+        <h3 class="a shine" style="--i:2">Mi orgullo</h3>
         <div class="divider a" style="--i:3">💜</div>
-        <p class="a" style="--i:4">Sabes cuánto te amo y lo orgulloso que me siento de ti. De verdad, para mí eres <em>la mejor terapista del mundo</em>, mi amor.</p>
+        <p class="words">Sabes cuánto te amo y lo orgulloso que me siento de ti. De verdad, para mí eres <em>la mejor fisioterapeuta del mundo</em>, mi amor.</p>
       </div>
     </article>
   </section>
 
-  <!-- 4 · Frase -->
+  <!-- 5 · Frase -->
   <section class="page">
     <div class="quote">
       <div class="orn a" style="--i:0">🌷</div>
-      <h3 class="script a" style="--i:1">La mejor terapista<br>del mundo</h3>
+      <h3 class="script a shine" style="--i:1">La mejor fisioterapeuta<br>del mundo</h3>
       <div class="orn a" style="--i:2">💜</div>
     </div>
   </section>
 
-  <!-- 5 · Capítulo III -->
+  <!-- 6 · Capítulo III -->
   <section class="page">
     <article class="sheet">
-      <div class="photo-wrap a" style="--i:0"><div class="photo"><img src="img/18.jpeg" alt="Jeniffer" class="zoomable"></div></div>
+      <div class="photo-wrap a" style="--i:0"><div class="photo"><div class="pi"><img src="img/18.jpeg" alt="Jeniffer" class="zoomable"></div></div></div>
       <div class="text">
         <p class="label a" style="--i:1">Capítulo III</p>
-        <h3 class="a" style="--i:2">Tu pasión</h3>
+        <h3 class="a shine" style="--i:2">Tu pasión</h3>
         <div class="divider a" style="--i:3">🌷</div>
-        <p class="a" style="--i:4">Me encanta ver la pasión que tienes por tu profesión, cómo te esfuerzas, cómo te preocupas por tus pacientes y las ganas que le pones a todo. Admiro muchísimo a la mujer que eres y me siento muy orgulloso de ti.</p>
-        <p class="a" style="--i:5">Nunca dudes de lo capaz que eres, porque sé que <em>vas a llegar muy lejos</em> y que todavía tienes muchísimas cosas bonitas por conseguir.</p>
+        <p class="words">Me encanta ver la pasión que tienes por tu profesión, cómo te esfuerzas, cómo te preocupas por tus pacientes y las ganas que le pones a todo. Admiro muchísimo a la mujer que eres y me siento muy orgulloso de ti.</p>
+        <p class="words">Nunca dudes de lo capaz que eres, porque sé que <em>vas a llegar muy lejos</em> y que todavía tienes muchísimas cosas bonitas por conseguir.</p>
       </div>
     </article>
   </section>
 
-  <!-- 6 · Álbum (1) -->
+  <!-- 7 · Álbum 1 -->
   <section class="page">
     <div class="album">
-      <h3 class="a" style="--i:0">Mi peke desde siempre</h3>
+      <h3 class="a shine" style="--i:0">Mi peke desde siempre</h3>
       <p class="sub a" style="--i:1">Desde chiquita ya eras la niña más linda del mundo</p>
       <div class="polaroids">
-        <figure class="polaroid ap" style="--r:-4deg;--i:0"><img src="img/7.jpeg" alt="" class="zoomable"><figcaption>Navidad 🎄</figcaption></figure>
-        <figure class="polaroid ap" style="--r:3deg;--i:1"><img src="img/8.jpeg" alt="" class="zoomable"><figcaption>Lista para pasear 🚲</figcaption></figure>
-        <figure class="polaroid ap" style="--r:-2deg;--i:2"><img src="img/17.jpeg" alt="" class="zoomable"><figcaption>Sus 2 añitos 🎂</figcaption></figure>
-        <figure class="polaroid ap" style="--r:4deg;--i:3"><img src="img/11.jpeg" alt="" class="zoomable" style="object-position:center 20%"><figcaption>Con su alpaca 🦙</figcaption></figure>
-        <figure class="polaroid ap" style="--r:-3deg;--i:4"><img src="img/10.jpeg" alt="" class="zoomable" style="object-position:center 30%"><figcaption>Mi reina 👑</figcaption></figure>
-        <figure class="polaroid ap" style="--r:2deg;--i:5"><img src="img/13.jpeg" alt="" class="zoomable"><figcaption>De la manito 🤍</figcaption></figure>
+        <figure class="polaroid ap" style="--r:-4deg;--i:0"><div class="pi"><img src="img/7.jpeg" alt="" class="zoomable"></div></figure>
+        <figure class="polaroid ap" style="--r:3deg;--i:1"><div class="pi"><img src="img/8.jpeg" alt="" class="zoomable"></div></figure>
+        <figure class="polaroid ap" style="--r:-2deg;--i:2"><div class="pi"><img src="img/17.jpeg" alt="" class="zoomable"></div></figure>
+        <figure class="polaroid ap" style="--r:4deg;--i:3"><div class="pi"><img src="img/11.jpeg" alt="" class="zoomable" style="object-position:center 20%"></div></figure>
+        <figure class="polaroid ap" style="--r:-3deg;--i:4"><div class="pi"><img src="img/10.jpeg" alt="" class="zoomable" style="object-position:center 30%"></div></figure>
+        <figure class="polaroid ap" style="--r:2deg;--i:5"><div class="pi"><img src="img/13.jpeg" alt="" class="zoomable"></div></figure>
       </div>
     </div>
   </section>
 
-  <!-- 7 · Álbum (2) -->
+  <!-- 8 · Álbum 2 -->
   <section class="page">
     <div class="album">
-      <h3 class="a" style="--i:0">Siempre tan linda</h3>
+      <h3 class="a shine" style="--i:0">Siempre tan linda</h3>
       <p class="sub a" style="--i:1">Cada fotito tuya es un tesoro</p>
       <div class="polaroids">
-        <figure class="polaroid ap" style="--r:-5deg;--i:0"><img src="img/9.jpeg" alt="" class="zoomable" style="object-position:center 30%"><figcaption>Tan engreída 🥹</figcaption></figure>
-        <figure class="polaroid ap" style="--r:3deg;--i:1"><img src="img/12.jpeg" alt="" class="zoomable"><figcaption>Muy seriecita 😌</figcaption></figure>
-        <figure class="polaroid ap" style="--r:-2deg;--i:2"><img src="img/14.jpeg" alt="" class="zoomable"><figcaption>En familia 🌻</figcaption></figure>
-        <figure class="polaroid ap" style="--r:4deg;--i:3"><img src="img/15.jpeg" alt="" class="zoomable"><figcaption>Fiesta y globos 🎈</figcaption></figure>
-        <figure class="polaroid ap" style="--r:-3deg;--i:4"><img src="img/16.jpeg" alt="" class="zoomable"><figcaption>Su payasito 🤡</figcaption></figure>
+        <figure class="polaroid ap" style="--r:-5deg;--i:0"><div class="pi"><img src="img/9.jpeg" alt="" class="zoomable" style="object-position:center 30%"></div></figure>
+        <figure class="polaroid ap" style="--r:3deg;--i:1"><div class="pi"><img src="img/12.jpeg" alt="" class="zoomable"></div></figure>
+        <figure class="polaroid ap" style="--r:-2deg;--i:2"><div class="pi"><img src="img/14.jpeg" alt="" class="zoomable"></div></figure>
+        <figure class="polaroid ap" style="--r:4deg;--i:3"><div class="pi"><img src="img/15.jpeg" alt="" class="zoomable"></div></figure>
+        <figure class="polaroid ap" style="--r:-3deg;--i:4"><div class="pi"><img src="img/16.jpeg" alt="" class="zoomable"></div></figure>
       </div>
     </div>
   </section>
 
-  <!-- 8 · Capítulo IV -->
+  <!-- 9 · Capítulo IV -->
   <section class="page">
     <article class="sheet rev">
       <div class="photo-wrap a" style="--i:0">
         <div class="collage">
-          <div class="photo c1"><img src="img/3.jpeg" alt="Nosotros en la playa" class="zoomable"></div>
-          <div class="photo c2"><img src="img/6.jpeg" alt="Nosotros en el concierto" class="zoomable"></div>
-          <div class="photo c3"><img src="img/5.jpeg" alt="Polaroid de noche" class="zoomable"></div>
+          <div class="photo c1"><div class="pi"><img src="img/3.jpeg" alt="Nosotros en la playa" class="zoomable"></div></div>
+          <div class="photo c2"><div class="pi"><img src="img/6.jpeg" alt="Nosotros en el concierto" class="zoomable"></div></div>
+          <div class="photo c3"><div class="pi"><img src="img/5.jpeg" alt="Polaroid de noche" class="zoomable"></div></div>
         </div>
       </div>
       <div class="text">
         <p class="label a" style="--i:1">Capítulo IV</p>
-        <h3 class="a" style="--i:2">Nuestra historia</h3>
+        <h3 class="a shine" style="--i:2">Nuestra historia</h3>
         <div class="divider a" style="--i:3">💜</div>
-        <p class="a" style="--i:4">Mi amor, hemos vivido tantas cositas juntos, momentos que guardo con muchísimo cariño, risas, abrazos, salidas, ocurrencias y también momentos que no han sido tan fáciles.</p>
-        <p class="a" style="--i:5">No todo ha sido perfecto, lo sé, pero cada experiencia forma parte de <em>nuestra historia</em> y hay muchísimas cosas que todavía sueño con vivir contigo.</p>
+        <p class="words">Mi amor, hemos vivido tantas cositas juntos, momentos que guardo con muchísimo cariño, risas, abrazos, salidas, ocurrencias y también momentos que no han sido tan fáciles.</p>
+        <p class="words">No todo ha sido perfecto, lo sé, pero cada experiencia forma parte de <em>nuestra historia</em> y hay muchísimas cosas que todavía sueño con vivir contigo.</p>
       </div>
     </article>
   </section>
 
-  <!-- 9 · Capítulo V -->
+  <!-- 10 · Capítulo V -->
   <section class="page">
     <article class="sheet">
-      <div class="photo-wrap a" style="--i:0"><div class="photo"><img src="img/20.jpeg" alt="Nuestras manos" class="zoomable"></div></div>
+      <div class="photo-wrap a" style="--i:0"><div class="photo"><div class="pi"><img src="img/20.jpeg" alt="Nuestras manos" class="zoomable"></div></div></div>
       <div class="text">
         <p class="label a" style="--i:1">Capítulo V</p>
-        <h3 class="a" style="--i:2">Contigo, siempre</h3>
+        <h3 class="a shine" style="--i:2">Contigo, siempre</h3>
         <div class="divider a" style="--i:3">🌷</div>
-        <p class="a" style="--i:4">Yo quiero seguir compartiendo mi vida contigo, amor. Quiero estar en tus logros y también en esos días en los que sientas que ya no puedes más, quiero engreírte, cuidarte, apoyarte en tus proyectos, verte cumplir tus metas y celebrar cada pasito que des.</p>
-        <p class="a" style="--i:5">Quiero que sigamos conociéndonos, aprendiendo el uno del otro y <em>construyendo muchas cositas bonitas juntos</em>.</p>
+        <p class="words">Yo quiero seguir compartiendo mi vida contigo, amor. Quiero estar en tus logros y también en esos días en los que sientas que ya no puedes más, quiero engreírte, cuidarte, apoyarte en tus proyectos, verte cumplir tus metas y celebrar cada pasito que des.</p>
+        <p class="words">Quiero que sigamos conociéndonos, aprendiendo el uno del otro y <em>construyendo muchas cositas bonitas juntos</em>.</p>
       </div>
     </article>
   </section>
 
-  <!-- 10 · Capítulo VI -->
+  <!-- 11 · Capítulo VI -->
   <section class="page">
     <article class="sheet rev">
-      <div class="photo-wrap a" style="--i:0"><div class="photo"><img src="img/4.jpeg" alt="Jeniffer con sus abuelitos" class="zoomable"></div></div>
+      <div class="photo-wrap a" style="--i:0"><div class="photo"><div class="pi"><img src="img/4.jpeg" alt="Jeniffer con sus abuelitos" class="zoomable"></div></div></div>
       <div class="text">
         <p class="label a" style="--i:1">Capítulo VI</p>
-        <h3 class="a" style="--i:2">Lo que sueño</h3>
+        <h3 class="a shine" style="--i:2">Lo que sueño</h3>
         <div class="divider a" style="--i:3">💜</div>
-        <p class="a" style="--i:4">Me imagino muchos cumpleaños más a tu lado, mi peke hermosa. Verte soplar tus velitas, abrazarte, darte tus besitos y seguir teniendo motivos para celebrar tu vida.</p>
-        <p class="a" style="--i:5">También me imagino cumpliendo esos proyectos que alguna vez conversamos, creciendo juntos y <em>mirando atrás para recordar todo lo que fuimos construyendo</em>.</p>
+        <p class="words">Me imagino muchos cumpleaños más a tu lado, mi peke hermosa. Verte soplar tus velitas, abrazarte, darte tus besitos y seguir teniendo motivos para celebrar tu vida.</p>
+        <p class="words">También me imagino cumpliendo esos proyectos que alguna vez conversamos, creciendo juntos y <em>mirando atrás para recordar todo lo que fuimos construyendo</em>.</p>
       </div>
     </article>
   </section>
 
-  <!-- 11 · Capítulo VII -->
+  <!-- 12 · Capítulo VII -->
   <section class="page">
     <article class="sheet solo">
       <div class="text">
-        <span class="big-heart a" style="--i:0">💜</span>
+        <span class="big-heart">💜</span>
         <p class="label a" style="--i:1">Capítulo VII</p>
-        <h3 class="a" style="--i:2">Gracias por llegar</h3>
+        <h3 class="a shine" style="--i:2">Gracias por llegar</h3>
         <div class="divider a" style="--i:3">🌷</div>
-        <p class="a" style="--i:4">Gracias por llegar a mi vida y por permitirme conocer esa mujer tan especial que eres. Nunca olvides que tienes a alguien que <em>te ama muchísimo</em>, que cree en ti y que se siente muy orgulloso de tenerte en su vida.</p>
+        <p class="words">Gracias por llegar a mi vida y por permitirme conocer esa mujer tan especial que eres. Nunca olvides que tienes a alguien que <em>te ama muchísimo</em>, que cree en ti y que se siente muy orgulloso de tenerte en su vida.</p>
       </div>
     </article>
   </section>
 
-  <!-- 12 · Capítulo VIII -->
+  <!-- 13 · Capítulo VIII -->
   <section class="page">
     <article class="sheet solo">
       <div class="text">
-        <span class="big-heart a" style="--i:0">🌷</span>
+        <span class="big-heart">🌷</span>
         <p class="label a" style="--i:1">Capítulo VIII</p>
-        <h3 class="a" style="--i:2">Tu día</h3>
+        <h3 class="a shine" style="--i:2">Tu día</h3>
         <div class="divider a" style="--i:3">💜</div>
-        <p class="a" style="--i:4">Disfruta mucho tu día, mi amorcito. Déjate engreír, sonríe muchísimo y nunca dejes de ser esa <em>mujer luchadora y maravillosa</em> que tanto admiro.</p>
+        <p class="words">Disfruta mucho tu día, mi amorcito. Déjate engreír, sonríe muchísimo y nunca dejes de ser esa <em>mujer luchadora y maravillosa</em> que tanto admiro.</p>
       </div>
     </article>
   </section>
 
-  <!-- 13 · Torta -->
+  <!-- 14 · Torta -->
   <section class="page">
     <div class="cake-wrap">
-      <h3 class="a" style="--i:0">Sopla tus velitas</h3>
+      <h3 class="a shine" style="--i:0">Sopla tus velitas</h3>
       <p class="sub a" style="--i:1">Cierra los ojos, pide un deseo… y toca el botón</p>
       <div class="cake a" id="cake" style="--i:2">
         <div class="candles">
-          <div class="candle"><span class="flame"></span></div>
-          <div class="candle"><span class="flame"></span></div>
-          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
         </div>
         <div class="tier t2"></div>
         <div class="tier t1"></div>
@@ -546,24 +611,23 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
     </div>
   </section>
 
-  <!-- 14 · Final -->
+  <!-- 15 · Final -->
   <section class="page" data-final>
     <div class="float-hearts" id="hearts"></div>
     <div class="final-wrap">
-      <p class="final-text a" style="--i:0">Por muchos cumpleaños más juntos, mi amor. Te quiero en mi presente y me hace mucha ilusión imaginarte en todos esos futuros que todavía nos quedan por vivir. ❤️🎁🎈🎊🎈🎁🌹</p>
-      <h2 class="script final-big a" style="--i:2">Te amo,<br>nunca lo olvides</h2>
-      <p class="script signature a" style="--i:4">amor ❤️</p>
+      <p class="final-text words">Por muchos cumpleaños más juntos, mi amor. Te quiero en mi presente y me hace mucha ilusión imaginarte en todos esos futuros que todavía nos quedan por vivir. ❤️🎁🎈🎊🎈🎁🌹</p>
+      <h2 class="script final-big a shine" style="--i:12">Te amo,<br>nunca lo olvides</h2>
+      <p class="script signature a" style="--i:14">amor ❤️</p>
     </div>
   </section>
 
 </main>
 
-<!-- Navegación -->
 <nav id="nav" aria-label="Pasar de página">
   <button id="prevBtn" class="nav-btn" aria-label="Página anterior">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
   </button>
-  <div class="counter"><b id="curNum">1</b> / <span id="totNum">14</span></div>
+  <div class="counter"><b id="curNum">1</b> / <span id="totNum">15</span></div>
   <button id="nextBtn" class="nav-btn pulse">
     <span id="nextLabel">Siguiente</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -578,6 +642,15 @@ body.started #nav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = innerWidth < 600;
+
+/* ---- Estrellas ---- */
+(() => {
+  const box = $('#stars'); let html = '';
+  for (let i = 0; i < (small ? 45 : 80); i++) {
+    html += `<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;--sz:${(1+Math.random()*2).toFixed(1)}px;--t:${(2+Math.random()*4).toFixed(1)}s;--dl:${(Math.random()*5).toFixed(1)}s"></span>`;
+  }
+  box.innerHTML = html;
+})();
 
 /* ---- Tulipanes ---- */
 const COLORS = ['#b57edc','#9b59d0','#c8a2f0','#7d3cb5','#d9b8ff','#a066d3','#e2c6ff'];
@@ -596,7 +669,17 @@ document.querySelectorAll('.garden').forEach(g => {
   g.innerHTML = html;
 });
 
-/* ---- Título letra por letra ---- */
+/* ---- Globos ---- */
+(() => {
+  const box = $('#balloons'), cols = ['#c9a3ff','#a874e6','#f3c6e8','#e9c98b','#9b59d0','#d9b8ff'];
+  let html = '';
+  for (let i = 0; i < (small ? 8 : 12); i++) {
+    html += `<span class="balloon" style="left:${(i+.5)/(small?8:12)*100 - 4}%;--w:${small?34+Math.random()*16:44+Math.random()*22}px;--c:${cols[i%cols.length]};--t:${(9+Math.random()*7).toFixed(1)}s;--dl:-${(Math.random()*10).toFixed(1)}s"></span>`;
+  }
+  box.innerHTML = html;
+})();
+
+/* ---- Título de portada letra por letra ---- */
 let delay = .7;
 document.querySelectorAll('.split').forEach(el => {
   const words = el.textContent.trim().split(' ');
@@ -612,6 +695,31 @@ document.querySelectorAll('.split').forEach(el => {
     if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
   });
   delay += .25;
+});
+
+/* ---- Párrafos palabra por palabra ---- */
+document.querySelectorAll('.page').forEach(pg => {
+  let idx = 0;
+  const base = pg.hasAttribute('data-final') ? .6 : 1.05;
+  pg.querySelectorAll('.words').forEach(p => {
+    const walk = node => {
+      [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const s = document.createElement('span'); s.className = 'w'; s.textContent = t;
+            s.style.setProperty('--wd', (base + idx * .032).toFixed(3) + 's'); idx++;
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, ch);
+        } else if (ch.nodeType === 1) walk(ch);
+      });
+    };
+    walk(p);
+    idx += 6;
+  });
 });
 
 /* ---- Música desde YouTube ---- */
@@ -635,7 +743,7 @@ musicBtn.addEventListener('click', () => {
   else player.playVideo();
 });
 
-/* ---- Libro: pasar de página ---- */
+/* ---- Libro ---- */
 const pages = [...document.querySelectorAll('.page')];
 const total = pages.length;
 const nextBtn = $('#nextBtn'), prevBtn = $('#prevBtn');
@@ -651,10 +759,11 @@ function render() {
 function go(n) {
   if (busy || n === cur || n < 0 || n >= total) return;
   const to = pages[n];
-  if (cur < 0) { to.classList.add('active'); cur = n; render(); return; }
+  if (cur < 0) { to.classList.add('active'); cur = n; render(); onEnter(to); return; }
   busy = true;
   const dir = n > cur ? 'next' : 'prev';
   const from = pages[cur];
+  onLeave(from);
   from.classList.remove('active');
   from.classList.add('out-' + dir);
   to.scrollTop = 0;
@@ -665,15 +774,17 @@ function go(n) {
 function next() { nextBtn.classList.remove('pulse'); cur === total - 1 ? go(0) : go(cur + 1); }
 function prev() { go(cur - 1); }
 function onEnter(page) {
-  if (page.hasAttribute('data-final')) {
-    setTimeout(() => burst(W / 2, H * .45), 900);
-    setTimeout(() => { burst(W * .2, H * .5); burst(W * .8, H * .5); }, 1400);
-  }
+  if (page.hasAttribute('data-age')) playAge();
+  if (page.hasAttribute('data-final')) startFireworks();
+}
+function onLeave(page) {
+  if (page.hasAttribute('data-age')) ageTimers.forEach(clearTimeout);
+  if (page.hasAttribute('data-final')) stopFireworks();
 }
 nextBtn.addEventListener('click', next);
 prevBtn.addEventListener('click', prev);
 
-/* Deslizar con el dedo */
+/* Deslizar */
 let sx = 0, sy = 0;
 addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchend', e => {
@@ -682,13 +793,36 @@ addEventListener('touchend', e => {
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) dx < 0 ? next() : prev();
 }, { passive: true });
 
-/* Teclado (PC) */
+/* Teclado */
 addEventListener('keydown', e => {
   if (!started) return;
   if (e.key === 'Escape') { lb.classList.remove('open'); return; }
   if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
 });
+
+/* ---- Página de la edad: 26 → 25 ---- */
+let ageTimers = [];
+function playAge() {
+  ageTimers.forEach(clearTimeout); ageTimers = [];
+  const el = $('#ageNum'), joke = $('#ageJoke');
+  el.classList.remove('flip', 'wink'); joke.classList.remove('show'); el.textContent = '0';
+  let n = 0;
+  const step = () => {
+    n++; el.textContent = n;
+    if (n < 26) ageTimers.push(setTimeout(step, 28 + n * 4));
+    else ageTimers.push(setTimeout(flip, 1500));
+  };
+  const flip = () => {
+    el.classList.add('flip');
+    ageTimers.push(setTimeout(() => { el.textContent = '25'; }, 350));
+    ageTimers.push(setTimeout(() => {
+      el.classList.remove('flip'); el.classList.add('wink'); joke.classList.add('show');
+      burst(W / 2, H * .4);
+    }, 700));
+  };
+  ageTimers.push(setTimeout(step, 800));
+}
 
 /* ---- Abrir el sobre ---- */
 $('#openBtn').addEventListener('click', () => {
@@ -711,7 +845,27 @@ document.querySelectorAll('.zoomable').forEach(img => {
 });
 lb.addEventListener('click', () => lb.classList.remove('open'));
 
-/* ---- Tamaño de los canvas ---- */
+/* ---- Corazones al tocar ---- */
+const TAP = ['💜','💗','🤍','🌷','✨'];
+document.addEventListener('click', e => {
+  if (!started || e.target.closest('button, .zoomable, #lightbox, #nav')) return;
+  for (let i = 0; i < 7; i++) {
+    const h = document.createElement('span');
+    h.className = 'tap-heart';
+    h.textContent = TAP[Math.floor(Math.random() * TAP.length)];
+    const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 60;
+    h.style.setProperty('--x0', (e.clientX - 10) + 'px');
+    h.style.setProperty('--y0', (e.clientY - 10) + 'px');
+    h.style.setProperty('--x1', (e.clientX - 10 + Math.cos(ang) * dist) + 'px');
+    h.style.setProperty('--y1', (e.clientY - 10 + Math.sin(ang) * dist - 40) + 'px');
+    h.style.setProperty('--s', (14 + Math.random() * 12) + 'px');
+    h.style.setProperty('--rr', (Math.random() * 60 - 30) + 'deg');
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1400);
+  }
+});
+
+/* ---- Canvas ---- */
 const pc = $('#petals'), px = pc.getContext('2d');
 const cc = $('#confetti'), cx = cc.getContext('2d');
 let W, H;
@@ -722,7 +876,7 @@ function resize() {
 }
 resize(); addEventListener('resize', resize);
 
-/* ---- Pétalos cayendo ---- */
+/* Pétalos */
 const PC = ['201,163,255','168,116,230','243,198,232','217,184,255','181,126,220'];
 const newPetal = top => ({
   x: Math.random() * W, y: top ? -20 : Math.random() * H, s: 6 + Math.random() * 9,
@@ -746,27 +900,54 @@ function drawPetals() {
 }
 if (!reduce) drawPetals();
 
-/* ---- Confeti ---- */
-let conf = [], confRunning = false;
+/* Confeti + fuegos artificiales */
+let parts = [], fxRunning = false;
+const FX = ['#c9a3ff','#a874e6','#f3c6e8','#e9c98b','#ffffff','#7a3fb8'];
 function burst(x, y) {
-  const colors = ['#c9a3ff','#a874e6','#f3c6e8','#e9c98b','#ffffff','#7a3fb8'];
   for (let i = 0; i < (small ? 110 : 170); i++) {
-    conf.push({ x, y, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, s: 4 + Math.random() * 7,
-      c: colors[i % colors.length], r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, life: 0 });
+    parts.push({ t: 'c', x, y, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, s: 4 + Math.random() * 7,
+      c: FX[i % FX.length], r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, life: 0 });
   }
-  if (!confRunning) loopConf();
+  runFx();
 }
-function loopConf() {
-  confRunning = true; cx.clearRect(0, 0, W, H);
-  conf.forEach(p => {
-    p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
-    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
-    cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore();
-  });
-  conf = conf.filter(p => p.y < H + 40 && p.life < 400);
-  if (conf.length) requestAnimationFrame(loopConf);
-  else { confRunning = false; cx.clearRect(0, 0, W, H); }
+function firework(x, y) {
+  const col = FX[Math.floor(Math.random() * FX.length)], n = small ? 38 : 60;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, sp = 2 + Math.random() * 3.5;
+    parts.push({ t: 's', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, c: col, life: 0, max: 55 + Math.random() * 35 });
+  }
+  runFx();
 }
+function runFx() { if (!fxRunning) loopFx(); }
+function loopFx() {
+  fxRunning = true; cx.clearRect(0, 0, W, H);
+  for (const p of parts) {
+    p.life++;
+    if (p.t === 'c') {
+      p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+      cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore();
+    } else {
+      p.vx *= .985; p.vy = p.vy * .985 + .05; p.x += p.vx; p.y += p.vy;
+      const al = Math.max(0, 1 - p.life / p.max);
+      cx.fillStyle = p.c;
+      cx.globalAlpha = al * .25; cx.beginPath(); cx.arc(p.x, p.y, 6, 0, 6.283); cx.fill();
+      cx.globalAlpha = al; cx.beginPath(); cx.arc(p.x, p.y, 2.2, 0, 6.283); cx.fill();
+      cx.globalAlpha = 1;
+    }
+  }
+  parts = parts.filter(p => p.t === 's' ? p.life < p.max : (p.y < H + 40 && p.life < 400));
+  if (parts.length) requestAnimationFrame(loopFx);
+  else { fxRunning = false; cx.clearRect(0, 0, W, H); }
+}
+let fwTimer = null, fwStart = null;
+function startFireworks() {
+  stopFireworks();
+  const f = () => firework(W * (.15 + Math.random() * .7), H * (.12 + Math.random() * .35));
+  fwStart = setTimeout(() => { burst(W / 2, H * .45); f(); }, 900);
+  fwTimer = setInterval(f, 1100);
+}
+function stopFireworks() { clearInterval(fwTimer); clearTimeout(fwStart); fwTimer = null; }
 
 /* ---- Soplar velitas ---- */
 $('#blowBtn').addEventListener('click', e => {
