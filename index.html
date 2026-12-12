@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, Jeniffer 💜</title>
+<meta name="description" content="Una sorpresa para la mujer más especial 💜">
+<!-- Vista previa en WhatsApp: cambia TU-USUARIO y TU-REPO -->
+<meta property="og:title" content="Feliz cumpleaños, mi peke hermosa 💜">
+<meta property="og:description" content="Ábrelo, es para ti 🌷">
+<meta property="og:image" content="https://gersoncvdev.github.io/cumple-jeniffer/img/2.jpeg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c0f2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1c0f2a; --bg2:#2e1745; --lila:#c9a3ff; --lila2:#a874e6;
+  --morado:#7a3fb8; --rosa:#f3c6e8; --crema:#fbf3ff; --oro:#e9c98b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cormorant Garamond',serif;color:var(--crema);
+  background:var(--bg1);overflow-x:hidden;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden;height:100vh}
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(122,63,184,.45),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%,rgba(243,198,232,.12),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 70%,rgba(168,116,230,.15),transparent 70%),
+    linear-gradient(180deg,var(--bg1),var(--bg2) 50%,var(--bg1));
+}
+#petals,#confetti{position:fixed;inset:0;pointer-events:none}
+#petals{z-index:1}
+#confetti{z-index:110}
+main{position:relative;z-index:2}
+img{max-width:100%}
+
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.eyebrow{
+  font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--lila);opacity:.9
+}
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:95;
+  background:linear-gradient(90deg,var(--lila2),var(--rosa));
+  box-shadow:0 0 12px var(--lila);
+}
+
+/* ---------- Tulipanes ---------- */
+.garden{position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none;z-index:1}
+.tulip{
+  position:absolute;bottom:-8px;transform-origin:bottom center;
+  animation:sway var(--s) ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 10px rgba(201,163,255,.35));
+}
+.tulip svg{width:100%;height:100%;transform:scaleY(0);transform-origin:bottom center;display:block}
+.garden.grow .tulip svg{animation:grow 1.8s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
+@keyframes grow{to{transform:scaleY(1)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+/* ---------- Intro ---------- */
+#intro{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px;overflow:hidden;
+  background:radial-gradient(ellipse at center,#3a1d58 0%,var(--bg1) 75%);
+  transition:opacity 1.2s ease,visibility 1.2s;
+}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-inner{position:relative;z-index:2;margin-bottom:120px}
+.intro-inner h1{font-size:clamp(4rem,16vw,7.5rem);color:var(--lila);line-height:1.1;
+  text-shadow:0 0 40px rgba(201,163,255,.5);animation:fadeUp 1.4s ease both .3s}
+.intro-inner .eyebrow{animation:fadeUp 1.4s ease both}
+.intro-hint{font-style:italic;opacity:.75;font-size:1.1rem;animation:fadeUp 1.4s ease both 1s}
+.envelope{
+  position:relative;width:180px;height:120px;margin:30px auto 20px;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#e3c8ff,#a874e6);border-radius:12px;perspective:700px;
+  box-shadow:0 18px 50px rgba(168,116,230,.5);animation:float 3s ease-in-out infinite,fadeUp 1.4s ease both .6s;
+}
+.envelope::after{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(to top right,transparent 49%,rgba(80,30,120,.18) 50%,transparent 51%),
+             linear-gradient(to top left,transparent 49%,rgba(80,30,120,.18) 50%,transparent 51%);
+}
+.env-flap{
+  position:absolute;top:0;left:0;right:0;height:64%;z-index:2;
+  background:linear-gradient(180deg,#c9a3ff,#9a62dc);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;
+  border-radius:12px 12px 0 0;
+}
+.env-heart{
+  position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:3;font-size:34px;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+.envelope.opened{animation:none}
+.envelope.opened .env-flap{transform:rotateX(180deg)}
+.envelope.opened .env-heart{animation:popOut 1s ease forwards}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.18)}}
+@keyframes popOut{to{transform:translate(-50%,-260%) scale(3);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+
+/* ---------- Portada ---------- */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:60px 20px 230px;overflow:hidden;
+}
+.hero-photo{
+  position:relative;width:clamp(170px,40vw,250px);aspect-ratio:1;border-radius:50%;padding:6px;margin-bottom:28px;
+  opacity:0;transform:scale(.8);transition:all 1.4s cubic-bezier(.2,.8,.2,1) .2s;
+}
+.hero-photo::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(var(--lila),var(--rosa),var(--oro),var(--lila2),var(--lila));
+  animation:spin 6s linear infinite;filter:blur(1px);
+}
+.hero-photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--bg1)}
+.hero.active .hero-photo{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h2{font-size:clamp(3rem,10vw,6rem);line-height:1.15;color:var(--crema);text-shadow:0 0 35px rgba(201,163,255,.45)}
+.hero h2 .l2{color:var(--lila)}
+.word{display:inline-block;white-space:nowrap}
+.char{display:inline-block;opacity:0;transform:translateY(25px) rotate(8deg)}
+.hero.active .char{animation:charIn .9s cubic-bezier(.2,.8,.2,1) forwards var(--cd)}
+@keyframes charIn{to{opacity:1;transform:none}}
+.hero .emojis{font-size:2rem;margin-top:14px;opacity:0;transition:opacity 1s 2.6s}
+.hero.active .emojis{opacity:1}
+.scroll-cue{
+  position:absolute;bottom:250px;left:50%;transform:translateX(-50%);z-index:3;
+  font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:0;
+  transition:opacity 1s 3.2s;
+}
+.hero.active .scroll-cue{opacity:.8;animation:bob 2s ease-in-out infinite 3.2s}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- Capítulos ---------- */
+.chapter{padding:90px 6vw;max-width:1120px;margin:auto}
+.chapter-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.chapter.reverse .photo-wrap{order:2}
+.frame{
+  position:relative;border-radius:24px;overflow:hidden;cursor:zoom-in;
+  box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 0 1px rgba(201,163,255,.35),0 0 50px rgba(168,116,230,.25);
+}
+.frame img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s ease}
+.frame:hover img{transform:scale(1.04)}
+.photo-wrap{position:relative}
+.photo-wrap::before{
+  content:'';position:absolute;inset:-14px;border:1px solid rgba(201,163,255,.35);border-radius:30px;
+  transform:rotate(-3deg);
+}
+.card{
+  position:relative;border-radius:26px;padding:clamp(28px,4.5vw,48px);
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid rgba(201,163,255,.25);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.card p{font-size:clamp(1.2rem,2.3vw,1.45rem)}
+.card p+p{margin-top:16px}
+.card .num{display:block;font-family:'Great Vibes',cursive;font-size:2.8rem;color:var(--lila);line-height:1;margin-bottom:10px}
+.card.drop p:first-of-type::first-letter{
+  font-family:'Great Vibes',cursive;font-size:3.4em;float:left;line-height:.85;margin:6px 10px 0 0;color:var(--lila);
+}
+.card em{color:var(--rosa);font-style:italic}
+.center-card{max-width:760px;margin:auto;text-align:center}
+.center-card .heart{font-size:2.2rem;display:block;margin-bottom:12px;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+
+/* Animación al deslizar */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.reveal.from-left{transform:translateX(-60px)}
+.reveal.from-right{transform:translateX(60px)}
+.reveal.zoom-in{transform:scale(.85)}
+.reveal.show{opacity:1;transform:none}
+.delay1{transition-delay:.2s}.delay2{transition-delay:.4s}
+
+/* Frase destacada */
+.quote{padding:70px 6vw;text-align:center}
+.quote .ornament{display:flex;align-items:center;gap:16px;justify-content:center;color:var(--lila)}
+.quote .ornament::before,.quote .ornament::after{content:'';height:1px;width:min(120px,20vw);background:linear-gradient(90deg,transparent,var(--lila),transparent)}
+.quote h3{font-size:clamp(2.8rem,9vw,5.5rem);color:var(--lila);line-height:1.2;margin:14px 0;text-shadow:0 0 40px rgba(201,163,255,.5)}
+
+/* Títulos de sección */
+.section-title{text-align:center;margin-bottom:46px}
+.section-title h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.8rem,8vw,4.8rem);color:var(--lila);line-height:1.15;text-shadow:0 0 30px rgba(201,163,255,.4)}
+.section-title p{font-style:italic;font-size:1.25rem;opacity:.85;margin-top:6px}
+
+/* ---------- Galería polaroid ---------- */
+.gallery{padding:90px 5vw;max-width:1200px;margin:auto}
+.polaroids{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 26px}
+.polaroid{
+  background:#fffaf5;padding:10px 10px 0;border-radius:4px;cursor:zoom-in;
+  box-shadow:0 15px 35px rgba(0,0,0,.45);transform:rotate(var(--r));
+  transition:transform .5s ease,box-shadow .5s ease,opacity 1.1s ease;
+}
+.polaroid.reveal{transform:rotate(var(--r)) translateY(50px)}
+.polaroid.reveal.show{transform:rotate(var(--r))}
+.polaroid:hover{transform:rotate(0) scale(1.06)!important;box-shadow:0 25px 50px rgba(168,116,230,.45);z-index:3;position:relative}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:saturate(1.05)}
+.polaroid figcaption{font-family:'Great Vibes',cursive;color:#5a2d86;font-size:1.45rem;text-align:center;padding:8px 4px 12px;line-height:1.2}
+
+/* ---------- Collage ---------- */
+.collage{position:relative;aspect-ratio:4/5;width:100%}
+.collage .frame{position:absolute}
+.collage .frame img{aspect-ratio:auto;height:100%}
+.collage .c1{inset:0 18% 22% 0;z-index:1}
+.collage .c2{right:0;bottom:0;width:52%;height:48%;z-index:2;transform:rotate(4deg)}
+.collage .c3{left:6%;bottom:-4%;width:36%;height:34%;z-index:3;transform:rotate(-6deg)}
+
+/* ---------- Torta ---------- */
+.cake-section{padding:100px 6vw;text-align:center}
+.cake{position:relative;width:240px;height:220px;margin:40px auto 30px}
+.plate{position:absolute;bottom:0;left:-20px;right:-20px;height:16px;border-radius:50%;background:linear-gradient(#f5eefc,#cbb6e4)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.t1{bottom:10px;width:240px;height:80px;background:linear-gradient(#b57edc,#8e4fc4)}
+.t2{bottom:88px;width:170px;height:65px;background:linear-gradient(#e6cffd,#c9a3ff)}
+.t1::before,.t2::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:18px;border-radius:14px 14px 0 0;
+  background:#fff;
+  -webkit-mask:radial-gradient(circle at 14px 18px,transparent 8px,#000 9px) 0 0/28px 18px repeat-x;
+          mask:radial-gradient(circle at 14px 18px,transparent 8px,#000 9px) 0 0/28px 18px repeat-x;
+}
+.candles{position:absolute;bottom:152px;left:50%;transform:translateX(-50%);display:flex;gap:30px}
+.candle{position:relative;width:12px;height:46px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,#f3c6e8 6px 12px)}
+.flame{
+  position:absolute;left:50%;top:-26px;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff8d0,#ffcf5c 45%,#ff8a3d 80%);
+  box-shadow:0 0 18px 6px rgba(255,190,90,.6);animation:flicker .25s ease-in-out infinite alternate;transition:all .5s;
+}
+.cake.out .flame{opacity:0;transform:scale(.2) translateY(10px);animation:none}
+@keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08,.94) rotate(2deg)}}
+.btn{
+  font-family:'Montserrat',sans-serif;font-size:.95rem;letter-spacing:.08em;color:#fff;cursor:pointer;
+  padding:16px 34px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--lila2),var(--morado));
+  box-shadow:0 12px 30px rgba(122,63,184,.55);transition:transform .3s,box-shadow .3s,opacity 1.1s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(122,63,184,.7)}
+.btn:disabled{opacity:.7;cursor:default;transform:none}
+.wish{max-width:620px;margin:30px auto 0;font-size:clamp(1.3rem,3vw,1.6rem);font-style:italic;opacity:0;transform:translateY(20px);transition:all 1s}
+.wish.show{opacity:1;transform:none}
+
+/* ---------- Final ---------- */
+.final{position:relative;min-height:100vh;min-height:100svh;padding:100px 6vw 300px;text-align:center;overflow:hidden}
+.final .big{font-size:clamp(3.2rem,11vw,7rem);color:var(--lila);line-height:1.15;text-shadow:0 0 45px rgba(201,163,255,.55)}
+.final .signature{font-size:clamp(2.2rem,7vw,3.6rem);color:var(--rosa);margin-top:30px}
+.float-hearts span{position:absolute;bottom:-40px;font-size:var(--fs);opacity:0;animation:rise var(--t) linear infinite var(--dl)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+footer{position:relative;z-index:2;text-align:center;padding:24px 24px 90px;font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.2em;opacity:.6;text-transform:uppercase}
+
+/* ---------- Botón de música ---------- */
+#musicBtn{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;width:56px;height:56px;border-radius:50%;
+  border:1px solid rgba(201,163,255,.5);background:rgba(46,23,69,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:var(--lila);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:18px;
+  box-shadow:0 8px 25px rgba(0,0,0,.4);
+}
+#musicBtn i{width:4px;height:6px;background:var(--lila);border-radius:2px}
+#musicBtn.playing i{animation:eq .9s ease-in-out infinite alternate}
+#musicBtn.playing i:nth-child(2){animation-delay:.2s}
+#musicBtn.playing i:nth-child(3){animation-delay:.45s}
+#musicBtn.playing i:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:5px}to{height:20px}}
+
+/* ---------- Visor de fotos ---------- */
+#lightbox{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(15,7,25,.92);opacity:0;visibility:hidden;transition:all .4s;cursor:zoom-out;
+}
+#lightbox.open{opacity:1;visibility:visible}
+#lightbox img{max-width:94vw;max-height:88vh;border-radius:14px;box-shadow:0 0 60px rgba(168,116,230,.5);transform:scale(.9);transition:transform .4s}
+#lightbox.open img{transform:scale(1)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:760px){
+  .chapter{padding:60px 6vw}
+  .chapter-grid{grid-template-columns:1fr;gap:34px}
+  .chapter.reverse .photo-wrap{order:0}
+  .photo-wrap{max-width:420px;margin:0 auto;width:100%}
+  .polaroids{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .polaroid figcaption{font-size:1.15rem}
+  .garden{height:200px}
+  .hero{padding-bottom:190px}
+  .scroll-cue{bottom:205px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- Forma del tulipán -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="stemG" x1="0" x2="1">
+      <stop offset="0" stop-color="#3f7a35"/><stop offset="1" stop-color="#6fae55"/>
+    </linearGradient>
+    <symbol id="tulip" viewBox="0 0 100 300">
+      <path d="M50 300 C47 230 53 170 50 92" stroke="url(#stemG)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M50 272 C18 242 8 192 20 140 C32 196 42 230 50 250 Z" fill="#5c9c47"/>
+      <path d="M50 236 C82 206 94 160 84 118 C74 168 62 200 50 218 Z" fill="#74b65a"/>
+      <path d="M30 68 C28 40 40 16 50 6 C60 16 72 40 70 68 C64 94 36 94 30 68 Z" fill="currentColor" opacity=".7"/>
+      <path d="M24 38 C16 74 30 100 52 100 C46 74 42 50 24 38 Z" fill="currentColor"/>
+      <path d="M76 38 C84 74 70 100 48 100 C54 74 58 50 76 38 Z" fill="currentColor"/>
+      <path d="M30 50 C28 70 34 88 44 94 C38 76 36 62 30 50 Z" fill="#fff" opacity=".2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg"></div>
+<canvas id="petals"></canvas>
+<canvas id="confetti"></canvas>
+<div id="progress"></div>
+
+<!-- Intro con el sobre -->
+<div id="intro">
+  <div class="intro-inner">
+    <p class="eyebrow">Para la mujer más especial</p>
+    <h1 class="script">Jeniffer</h1>
+    <button id="openBtn" class="envelope" aria-label="Abrir sorpresa">
+      <span class="env-flap"></span>
+      <span class="env-heart">💜</span>
+    </button>
+    <p class="intro-hint">Toca el sobre 🌷 y sube el volumen</p>
+  </div>
+  <div class="garden grow" data-count="16"></div>
+</div>
+
+<main>
+  <!-- Portada -->
+  <section class="hero" id="hero">
+    <div class="hero-photo"><img src="img/2.jpeg" alt="Jeniffer"></div>
+    <p class="eyebrow" style="margin-bottom:10px">Hoy es tu día</p>
+    <h2 class="script">
+      <span class="split">Feliz cumpleaños,</span><br>
+      <span class="split l2">mi peke hermosa</span>
+    </h2>
+    <p class="emojis">❤️🥹🎂</p>
+    <div class="scroll-cue">Desliza ↓</div>
+    <div class="garden hero-garden" data-count="18"></div>
+  </section>
+
+  <!-- I -->
+  <section class="chapter">
+    <div class="chapter-grid">
+      <div class="photo-wrap reveal from-left">
+        <div class="frame zoom"><img src="img/1.jpeg" alt="Jeniffer sonriendo" loading="lazy" style="object-position:center 30%"></div>
+      </div>
+      <div class="card drop reveal from-right delay1">
+        <span class="num">I</span>
+        <p>Mi niña, hoy quiero desearte de todo corazón un cumpleaños muy bonito. Que Dios y la vida te regalen muchísimos años más, mucha salud, felicidad y que puedas cumplir cada uno de esos sueños que tienes. Quiero verte feliz, verte crecer y verte conseguir todo lo que tanto te esfuerzas por lograr.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- II -->
+  <section class="chapter reverse">
+    <div class="chapter-grid">
+      <div class="photo-wrap reveal from-right">
+        <div class="frame zoom"><img src="img/19.jpeg" alt="Jeniffer, la mejor terapista" loading="lazy" style="object-position:center 40%"></div>
+      </div>
+      <div class="card drop reveal from-left delay1">
+        <span class="num">II</span>
+        <p>Sabes cuánto te amo y lo orgulloso que me siento de ti. De verdad, para mí eres <em>la mejor terapista del mundo</em>, mi amor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote reveal zoom-in">
+    <div class="ornament">🌷</div>
+    <h3 class="script">La mejor terapista<br>del mundo</h3>
+    <div class="ornament">💜</div>
+  </section>
+
+  <!-- III -->
+  <section class="chapter">
+    <div class="chapter-grid">
+      <div class="photo-wrap reveal from-left">
+        <div class="frame zoom"><img src="img/18.jpeg" alt="Jeniffer señalando" loading="lazy"></div>
+      </div>
+      <div class="card drop reveal from-right delay1">
+        <span class="num">III</span>
+        <p>Me encanta ver la pasión que tienes por tu profesión, cómo te esfuerzas, cómo te preocupas por tus pacientes y las ganas que le pones a todo. Admiro muchísimo a la mujer que eres y me siento muy orgulloso de ti.</p>
+        <p>Nunca dudes de lo capaz que eres, porque sé que <em>vas a llegar muy lejos</em> y que todavía tienes muchísimas cosas bonitas por conseguir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería de infancia -->
+  <section class="gallery">
+    <div class="section-title reveal">
+      <h3>Mi peke desde siempre</h3>
+      <p>Desde chiquita ya eras la niña más linda del mundo</p>
+    </div>
+    <div class="polaroids">
+      <figure class="polaroid reveal" style="--r:-4deg"><img src="img/7.jpeg" alt="" loading="lazy"><figcaption>Navidad 🎄</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:3deg"><img src="img/8.jpeg" alt="" loading="lazy"><figcaption>Lista para pasear 🚲</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:-2deg"><img src="img/17.jpeg" alt="" loading="lazy"><figcaption>Sus 2 añitos 🎂</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:4deg"><img src="img/11.jpeg" alt="" loading="lazy" style="object-position:center 20%"><figcaption>Con su alpaca 🦙</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:-3deg"><img src="img/10.jpeg" alt="" loading="lazy" style="object-position:center 30%"><figcaption>Mi reina 👑</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:2deg"><img src="img/13.jpeg" alt="" loading="lazy"><figcaption>De la manito 🤍</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:-5deg"><img src="img/9.jpeg" alt="" loading="lazy" style="object-position:center 30%"><figcaption>Tan engreída 🥹</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:3deg"><img src="img/12.jpeg" alt="" loading="lazy"><figcaption>Muy seriecita 😌</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:-2deg"><img src="img/14.jpeg" alt="" loading="lazy"><figcaption>En familia 🌻</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:4deg"><img src="img/15.jpeg" alt="" loading="lazy"><figcaption>Fiesta y globos 🎈</figcaption></figure>
+      <figure class="polaroid reveal" style="--r:-3deg"><img src="img/16.jpeg" alt="" loading="lazy"><figcaption>Su payasito 🤡</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- IV -->
+  <section class="chapter reverse">
+    <div class="chapter-grid">
+      <div class="photo-wrap reveal from-right" style="padding-bottom:20px">
+        <div class="collage">
+          <div class="frame zoom c1"><img src="img/3.jpeg" alt="Nosotros en la playa" loading="lazy"></div>
+          <div class="frame zoom c2"><img src="img/6.jpeg" alt="Nosotros en el concierto" loading="lazy"></div>
+          <div class="frame zoom c3"><img src="img/5.jpeg" alt="Polaroid de noche" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="card drop reveal from-left delay1">
+        <span class="num">IV</span>
+        <p>Mi amor, hemos vivido tantas cositas juntos, momentos que guardo con muchísimo cariño, risas, abrazos, salidas, ocurrencias y también momentos que no han sido tan fáciles.</p>
+        <p>No todo ha sido perfecto, lo sé, pero cada experiencia forma parte de <em>nuestra historia</em> y hay muchísimas cosas que todavía sueño con vivir contigo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- V -->
+  <section class="chapter">
+    <div class="chapter-grid">
+      <div class="photo-wrap reveal from-left">
+        <div class="frame zoom"><img src="img/20.jpeg" alt="Nuestras manos" loading="lazy"></div>
+      </div>
+      <div class="card drop reveal from-right delay1">
+        <span class="num">V</span>
+        <p>Yo quiero seguir compartiendo mi vida contigo, amor. Quiero estar en tus logros y también en esos días en los que sientas que ya no puedes más, quiero engreírte, cuidarte, apoyarte en tus proyectos, verte cumplir tus metas y celebrar cada pasito que des.</p>
+        <p>Quiero que sigamos conociéndonos, aprendiendo el uno del otro y <em>construyendo muchas cositas bonitas juntos</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VI -->
+  <section class="chapter reverse">
+    <div class="chapter-grid">
+      <div class="photo-wrap reveal from-right">
+        <div class="frame zoom"><img src="img/4.jpeg" alt="Jeniffer con sus abuelitos" loading="lazy"></div>
+      </div>
+      <div class="card drop reveal from-left delay1">
+        <span class="num">VI</span>
+        <p>Me imagino muchos cumpleaños más a tu lado, mi peke hermosa. Verte soplar tus velitas, abrazarte, darte tus besitos y seguir teniendo motivos para celebrar tu vida.</p>
+        <p>También me imagino cumpliendo esos proyectos que alguna vez conversamos, creciendo juntos y <em>mirando atrás para recordar todo lo que fuimos construyendo</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VII -->
+  <section class="chapter">
+    <div class="card center-card reveal zoom-in">
+      <span class="heart">💜</span>
+      <p>Gracias por llegar a mi vida y por permitirme conocer esa mujer tan especial que eres. Nunca olvides que tienes a alguien que <em>te ama muchísimo</em>, que cree en ti y que se siente muy orgulloso de tenerte en su vida.</p>
+    </div>
+  </section>
+
+  <!-- VIII -->
+  <section class="chapter" style="padding-top:20px">
+    <div class="card center-card reveal zoom-in">
+      <span class="heart">🌷</span>
+      <p>Disfruta mucho tu día, mi amorcito. Déjate engreír, sonríe muchísimo y nunca dejes de ser esa <em>mujer luchadora y maravillosa</em> que tanto admiro.</p>
+    </div>
+  </section>
+
+  <!-- Torta -->
+  <section class="cake-section">
+    <div class="section-title reveal">
+      <h3>Sopla tus velitas</h3>
+      <p>Cierra los ojos, pide un deseo… y toca el botón</p>
+    </div>
+    <div class="cake reveal zoom-in" id="cake">
+      <div class="candles">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+      </div>
+      <div class="tier t2"></div>
+      <div class="tier t1"></div>
+      <div class="plate"></div>
+    </div>
+    <button class="btn reveal" id="blowBtn">Soplar las velitas 🌬️</button>
+    <p class="wish" id="wish">Te amo muchísimo, mi Jeniffer. Feliz cumpleaños, mi niña hermosa. ❤️🥹</p>
+  </section>
+
+  <!-- Final -->
+  <section class="final" id="final">
+    <div class="float-hearts" id="hearts"></div>
+    <div class="card center-card reveal" style="position:relative;z-index:2">
+      <p>Por muchos cumpleaños más juntos, mi amor. Te quiero en mi presente y me hace mucha ilusión imaginarte en todos esos futuros que todavía nos quedan por vivir. ❤️🎁🎈🎊🎈🎁🌹</p>
+    </div>
+    <h2 class="script big reveal zoom-in delay1" style="margin-top:60px;position:relative;z-index:2">Te amo,<br>nunca lo olvides</h2>
+    <p class="script signature reveal delay2" style="position:relative;z-index:2">amor ❤️</p>
+    <div class="garden lazy" data-count="20"></div>
+  </section>
+  <footer>Hecho con todo mi amor · para ti 💜</footer>
+</main>
+
+<button id="musicBtn" aria-label="Música"><i></i><i></i><i></i><i></i></button>
+<div id="ytPlayer" style="position:fixed;width:1px;height:1px;left:-9999px;top:0"></div>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = innerWidth < 600;
+
+/* ---- Tulipanes ---- */
+const COLORS = ['#b57edc','#9b59d0','#c8a2f0','#7d3cb5','#d9b8ff','#a066d3','#e2c6ff'];
+document.querySelectorAll('.garden').forEach(g => {
+  const base = +(g.dataset.count || 14);
+  const n = small ? Math.ceil(base * .6) : base;
+  const minH = small ? 90 : 120, maxH = small ? 175 : 245;
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const left = (i + .5) / n * 100 + (Math.random() * 5 - 2.5);
+    const h = Math.round(minH + Math.random() * (maxH - minH));
+    const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+    html += `<div class="tulip" style="left:${left}%;height:${h}px;width:${Math.round(h/3)}px;margin-left:-${Math.round(h/6)}px;color:${c};--d:${(Math.random()*1.3).toFixed(2)}s;--s:${(2.8+Math.random()*3).toFixed(2)}s"><svg viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet"><use href="#tulip"/></svg></div>`;
+  }
+  g.innerHTML = html;
+});
+
+/* ---- Título letra por letra ---- */
+let delay = .4;
+document.querySelectorAll('.split').forEach(el => {
+  const words = el.textContent.trim().split(' ');
+  el.textContent = '';
+  words.forEach((w, wi) => {
+    const ws = document.createElement('span'); ws.className = 'word';
+    [...w].forEach(ch => {
+      const s = document.createElement('span'); s.className = 'char'; s.textContent = ch;
+      s.style.setProperty('--cd', delay.toFixed(2) + 's'); delay += .055;
+      ws.appendChild(s);
+    });
+    el.appendChild(ws);
+    if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+  delay += .3;
+});
+
+/* ---- Música desde YouTube ---- */
+const YT_ID = 'CsRW5uZryQc';   // Ambrosia - You're The Only Woman (Official Audio)
+const musicBtn = $('#musicBtn');
+let player, ytReady = false, wantPlay = false;
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('ytPlayer', {
+    videoId: YT_ID,
+    playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_ID, playsinline: 1 },
+    events: {
+      onReady: () => {
+        ytReady = true;
+        player.setVolume(70);
+        if (wantPlay) player.playVideo();
+      },
+      onStateChange: e => {
+        musicBtn.classList.toggle('playing', e.data === YT.PlayerState.PLAYING);
+      }
+    }
+  });
+};
+
+function playMusic() {
+  wantPlay = true;
+  if (ytReady) player.playVideo();
+}
+
+musicBtn.addEventListener('click', () => {
+  if (!ytReady) return;
+  if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+  else player.playVideo();
+});
+
+/* ---- Abrir el sobre ---- */
+$('#openBtn').addEventListener('click', () => {
+  $('#openBtn').classList.add('opened');
+  playMusic();
+  setTimeout(() => {
+    $('#intro').classList.add('hide');
+    document.body.classList.remove('locked');
+    $('#hero').classList.add('active');
+    $('.hero-garden').classList.add('grow');
+  }, 1000);
+  setTimeout(() => $('#intro').remove(), 2400);
+}, { once: true });
+
+/* ---- Aparecer al deslizar ---- */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add(e.target.classList.contains('garden') ? 'grow' : 'show');
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll('.reveal, .garden.lazy').forEach(el => io.observe(el));
+
+/* ---- Barra de progreso ---- */
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+}, { passive: true });
+
+/* ---- Visor de fotos ---- */
+const lb = $('#lightbox'), lbImg = lb.querySelector('img');
+document.querySelectorAll('.zoom img, .polaroid img').forEach(img => {
+  img.addEventListener('click', () => { lbImg.src = img.src; lb.classList.add('open'); });
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+
+/* ---- Tamaño de los canvas ---- */
+const pc = $('#petals'), px = pc.getContext('2d');
+const cc = $('#confetti'), cx = cc.getContext('2d');
+let W, H;
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  [[pc, px], [cc, cx]].forEach(([c, x]) => { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); });
+}
+resize(); addEventListener('resize', resize);
+
+/* ---- Pétalos cayendo ---- */
+const PC = ['201,163,255','168,116,230','243,198,232','217,184,255','181,126,220'];
+const newPetal = top => ({
+  x: Math.random() * W, y: top ? -20 : Math.random() * H, s: 6 + Math.random() * 9,
+  vy: .4 + Math.random() * .9, vx: Math.random() * .6 - .3, a: Math.random() * 6.28,
+  va: (Math.random() - .5) * .03, sw: Math.random() * 6.28,
+  c: PC[Math.floor(Math.random() * PC.length)], o: .4 + Math.random() * .45
+});
+const petals = Array.from({ length: small ? 18 : 34 }, () => newPetal(false));
+function drawPetals() {
+  px.clearRect(0, 0, W, H);
+  for (const p of petals) {
+    p.sw += .02; p.x += p.vx + Math.sin(p.sw) * .5; p.y += p.vy; p.a += p.va;
+    if (p.y > H + 20) Object.assign(p, newPetal(true));
+    px.save(); px.translate(p.x, p.y); px.rotate(p.a); px.scale(1, Math.abs(Math.cos(p.sw)) * .6 + .4);
+    px.beginPath(); px.moveTo(0, -p.s);
+    px.bezierCurveTo(p.s * .9, -p.s * .6, p.s * .7, p.s * .7, 0, p.s);
+    px.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .6, 0, -p.s);
+    px.fillStyle = `rgba(${p.c},${p.o})`; px.fill(); px.restore();
+  }
+  requestAnimationFrame(drawPetals);
+}
+if (!reduce) drawPetals();
+
+/* ---- Confeti ---- */
+let conf = [], confRunning = false;
+function burst(x, y) {
+  const colors = ['#c9a3ff','#a874e6','#f3c6e8','#e9c98b','#ffffff','#7a3fb8'];
+  for (let i = 0; i < (small ? 120 : 180); i++) {
+    conf.push({ x, y, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, s: 4 + Math.random() * 7,
+      c: colors[i % colors.length], r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, life: 0 });
+  }
+  if (!confRunning) loopConf();
+}
+function loopConf() {
+  confRunning = true; cx.clearRect(0, 0, W, H);
+  conf.forEach(p => {
+    p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore();
+  });
+  conf = conf.filter(p => p.y < H + 40 && p.life < 400);
+  if (conf.length) requestAnimationFrame(loopConf);
+  else { confRunning = false; cx.clearRect(0, 0, W, H); }
+}
+
+/* ---- Soplar velitas ---- */
+$('#blowBtn').addEventListener('click', e => {
+  const btn = e.currentTarget;
+  $('#cake').classList.add('out');
+  btn.disabled = true; btn.textContent = '¡Deseo concedido! 💜';
+  burst(W / 2, H * .6);
+  setTimeout(() => burst(W * .25, H * .5), 350);
+  setTimeout(() => burst(W * .75, H * .5), 700);
+  setTimeout(() => $('#wish').classList.add('show'), 600);
+});
+
+/* ---- Corazones flotando al final ---- */
+const hearts = $('#hearts'), H_EMOJI = ['💜','🤍','💗','🌷','❤️'];
+for (let i = 0; i < (small ? 12 : 22); i++) {
+  const s = document.createElement('span');
+  s.textContent = H_EMOJI[i % H_EMOJI.length];
+  s.style.left = Math.random() * 100 + '%';
+  s.style.setProperty('--fs', (14 + Math.random() * 22) + 'px');
+  s.style.setProperty('--t', (8 + Math.random() * 8) + 's');
+  s.style.setProperty('--dl', (Math.random() * 10) + 's');
+  hearts.appendChild(s);
+}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
